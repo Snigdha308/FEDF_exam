@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Agency Navbar</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; }
+
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0077cc;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    .menu {
+      display: flex;
+      gap: 20px;
+    }
+    .menu > li {
+      list-style: none;
+      position: relative;
+    }
+    .menu > li > a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #333;
+      padding: 8px;
+      display: block;
+    }
+    .menu > li > a:hover { color: #0077cc; }
+
+    .mega-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      padding: 20px;
+      min-width: 250px;
+    }
+    .menu li:hover .mega-menu { display: grid; }
+    .mega-menu a {
+      text-decoration: none;
+      color: #333;
+      padding: 5px 0;
+      display: block;
+    }
+    .mega-menu a:hover { color: #0077cc; }
+
+    .hamburger {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 250px;
+      height: 100%;
+      background: #fff;
+      box-shadow: 2px 0 6px rgba(0,0,0,0.15);
+      padding: 20px;
+      transition: left 0.3s ease;
+    }
+    .mobile-menu.active { left: 0; }
+    .mobile-menu h3 {
+      color: #0077cc;
+      margin: 15px 0 5px;
+    }
+    .mobile-menu a {
+      text-decoration: none;
+      color: #333;
+      display: block;
+      padding: 5px 0;
+    }
+    .mobile-menu a:hover { color: #0077cc; }
+
+    @media(max-width: 768px) {
+      .menu, .search-box { display: none; }
+      .hamburger { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo">TravelGo</div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search menu...">
+    </div>
+
+    <ul class="menu" id="desktopMenu">
+      <li>
+        <a href="#">Destinations</a>
+        <div class="mega-menu" data-category="Destinations">
+          <a href="#">Paris</a>
+          <a href="#">America</a>
+          <a href="#">Tokyo</a>
+          <a href="#">New York</a>
+          <a href="#">Dubai</a>
+          <a href="#">Bali</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">Packages</a>
+        <div class="mega-menu" data-category="Packages">
+          <a href="#">Family Trip</a>
+          <a href="#">Adventure</a>
+          <a href="#">Cruise</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">Services</a>
+        <div class="mega-menu" data-category="Services">
+          <a href="#">Visa Assistance</a>
+          <a href="#">Hotel Booking</a>
+          <a href="#">Flight Tickets</a>
+          <a href="#">Car Rentals</a>
+          <a href="#"> Rental bikes</a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">&#9776;</div>
+  </div>
+</nav>
+
+
+<div class="mobile-menu" id="mobileMenu">
+  <input type="text" id="mobileSearch" placeholder="Search menu..." style="width:100%; padding:6px; margin-bottom:10px; border:1px solid #ccc; border-radius:5px;">
+  <div>
+    <h3>Destinations</h3>
+    <a href="#">Paris</a>
+    <a href="#">Tokyo</a>
+    <a href="#">New York</a>
+    <a href="#">Dubai</a>
+    <a href="#">Bali</a>
+  </div>
+  <div>
+    <h3>Packages</h3>
+    <a href="#">Honeymoon</a>
+    <a href="#">Family Trip</a>
+    <a href="#">Adventure</a>
+    <a href="#">Cruise</a>
+  </div>
+  <div>
+    <h3>Services</h3>
+    <a href="#">Visa Assistance</a>
+    <a href="#">Hotel Booking</a>
+    <a href="#">Flight Tickets</a>
+    <a href="#">Car Rentals</a>
+  </div>
+</div>
+
+<script>
+  
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  hamburger.addEventListener("click", () => {
+    mobileMenu.classList.toggle("active");
+  });
+
+  
+  function filterMenu(inputId) {
+    const query = document.getElementById(inputId).value.toLowerCase();
+    const links = document.querySelectorAll("[data-category] a, .mobile-menu a");
+    links.forEach(link => {
+      link.style.display = link.textContent.toLowerCase().includes(query) ? "block" : "none";
+    });
+  }
+  document.getElementById("searchInput").addEventListener("input", () => filterMenu("searchInput"));
+  document.getElementById("mobileSearch").addEventListener("input", () => filterMenu("mobileSearch"));
+</script>
+
+</body>
+</html>
